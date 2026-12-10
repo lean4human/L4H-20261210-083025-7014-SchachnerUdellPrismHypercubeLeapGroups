@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first odd case is the triangular prism at n = 3. This clause and the even clause together cover every simple prism.",
+      "clause": "odd-prisms",
+      "conclusion": "The top subgroup of Perm (ZMod 2 × ZMod n) is the full symmetric group on the same vertex set, as in the first numbered answer.",
+      "definitions": "The prism is the Cartesian product of the single edge on ZMod 2 and the cycle on ZMod n. The hop subgroup is the closure of all vertex permutations sending each vertex to a neighbor.",
+      "dependencies": "Target.lean lines 7–12 give the generated subgroup and the Cartesian product whose cycle is the circulant graph with generator 1. The fixed upstream result has the corresponding first clause.",
+      "hypotheses": "Three is the minimum length of a simple cycle. The Odd n predicate selects the odd lengths for this branch of the prism classification.",
+      "nonvacuity": "The triangular prism realizes the smallest odd parameter. At every allowed length, the rung involution swaps the two layers at each index and is a hop.",
+      "quantifiers": "The first conjunct quantifies over all natural numbers n subject to 3 ≤ n and Odd n.",
+      "scope_and_credit": "This answers the odd-cycle-length range of the first sentence of Question 5.4 on page 21. The paper asks for the classification, and TrureTuring provides this equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The square prism at n = 4 is the first allowed even case. The parameter n = 2 lies outside the simple-cycle family.",
+      "clause": "even-prisms",
+      "conclusion": "The leap group equals the stabilizer of the set of the two fibers inside the full prism vertex permutation group. Permutations in it preserve both classes or exchange them.",
+      "definitions": "Prism parity adds the layer residue to the image of the cycle residue under reduction to ZMod 2. Its zero and one fibers form an unordered set.",
+      "dependencies": "Target.lean lines 7–16 give the generated subgroup, prism and reduction via ZMod.castHom. Lines 31–35 use the action of vertex permutations on the set of parity fibers.",
+      "hypotheses": "An even simple cycle has length at least four. Divisibility by two makes reducing the second coordinate modulo two independent of its representative.",
+      "nonvacuity": "For every allowed n, vertices (0,0) and (1,0) give the two parities. The rung hop exists at every index and exchanges the classes.",
+      "quantifiers": "For every natural number n with 4 ≤ n, the second equality holds for each witness h of 2 ∣ n, which supplies the canonical reduction in the parity map.",
+      "scope_and_credit": "This completes the first sentence of Question 5.4. Proposition 2.6 of the paper gives a general bipartite splitting, and TrureTuring supplies the exact parity-stabilizer equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the graph is a single edge and the fibers are singletons. The optional zero-fold product is a singleton graph with a trivial leap group, as recorded in the frozen assumptions.",
+      "clause": "positive-dimensional-hypercubes",
+      "conclusion": "The leap group equals the subgroup stabilizing the unordered pair of zero and one weight-parity fibers. Class-preserving and class-exchanging permutations are both allowed.",
+      "definitions": "The vertices are Fin n → Bool with adjacency at Hamming distance one, the Cartesian power of a single edge. Parity is the sum in ZMod 2 of the true-coordinate indicators.",
+      "dependencies": "Target.lean lines 19–26 define the cube and weight parity with Mathlib. Lines 36–40 use the action of the full Boolean-vertex permutation group on sets of vertex subsets.",
+      "hypotheses": "The positive-dimensional range gives a coordinate to flip and makes both parity fibers inhabited. It is stated explicitly in the frozen manuscript and the third Lean conjunct.",
+      "nonvacuity": "In every positive dimension the zero tuple and a tuple with one true entry realize the two parities. Flipping that coordinate at every vertex is a hop.",
+      "quantifiers": "For every natural dimension n with 1 ≤ n, the third conjunct asserts the cube subgroup equality on all Boolean n-tuples.",
+      "scope_and_credit": "The second sentence of Question 5.4 asks for the hypercube family. The target covers every positive dimension and the later TrureTuring theorem supplies the classification.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "94ecced452b503adbba21e8db0473099aceba8fb27489057585297e57e5a7de1",
+  "repository": "lean4human/L4H-20261210-083025-7014-SchachnerUdellPrismHypercubeLeapGroups",
+  "reviewer_operation": "site-review-wHOiTWhZEG4HHtz1ZF9aQvtlqFAHotMEyzSu0U_7oeg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two sentences of Question 5.4 on page 21 ask for the leap groups of prisms and hypercubes. The frozen manuscript covers all simple prisms by splitting the cycle lengths into odd and even cases and covers every positive-dimensional hypercube in the third clause. It explains the optional zero-dimensional singleton separately. Each clause identifies a concrete subgroup of vertex permutations.",
+  "source_digest": "5d263324310fb735766b23cd84a53f4215845a2c9279d055a36780e1c5c86b81",
+  "target_id": "proposition"
+}
