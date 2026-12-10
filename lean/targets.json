@@ -24,6 +24,30 @@
           "value": "这两个笛卡尔积图族的分类精确刻画了通过反复跳跃能实现的顶点置换。在二分图的情形，保持或整体交换奇偶划分正是可实现置换的完整限制。"
         }
       },
+      "review": {
+        "boundary_cases": "The first allowed lengths are three for odd prisms and four for even prisms. A one-dimensional cube is a single edge. The optional zero-dimensional cube has one vertex and a trivial leap group, as recorded in the frozen assumptions.",
+        "correspondence": {
+          "conclusion": "The odd-prism group equals the full vertex permutation group. The even-prism and cube groups equal the setwise stabilizers of the unordered pairs of vertex parity fibers.",
+          "correspondence": "Each numbered answer in the frozen README pairs with one full Lean conjunct. The two prism conjuncts answer the first sentence of Question 5.4 and the cube conjunct answers the second.",
+          "definitions": "Page 2 and Definition 2.1 on page 6 give the hop and generated subgroup. The target uses all pointwise adjacent vertex bijections, Cartesian prisms with cycle adjacency, and Boolean cubes with Hamming-distance-one adjacency.",
+          "hypotheses": "The odd and even prism cases cover simple cycles of lengths at least three and four respectively. The cube clause quantifies over every positive natural dimension.",
+          "reviewer": "site-review-wHOiTWhZEG4HHtz1ZF9aQvtlqFAHotMEyzSu0U_7oeg",
+          "scope": "The result covers both graph families in Question 5.4. Question 5.5 concerns graph products in general. The paper poses the questions and the cited TrureTuring declaration supplies the classification.",
+          "source_statement": "Question 5.4 in §5, page 21, asks for the leap groups of the prism graphs and then for those of the hypercube graphs. The frozen manuscript gives the proposed exact answers."
+        },
+        "dependencies": "The frozen Target.lean imports Mathlib and defines the graph and parity maps directly. The existing proof cites a separately pinned TrureTuring declaration.",
+        "domains": "The quantified parameter is a natural number. The prism vertices form ZMod 2 × ZMod n, and the hypercube vertices are Boolean functions on Fin n.",
+        "evidence": {
+          "audit_sha256": "6dfab1aa011f0a7733c9db8051f47a481b056f8288c363e0d59bf71ac7c73120",
+          "owner_pull_request": 1,
+          "proposal_sha256": "94ecced452b503adbba21e8db0473099aceba8fb27489057585297e57e5a7de1"
+        },
+        "nonvacuity": "Every allowed prism admits the rung involution as a hop and every positive-dimensional cube admits a single-coordinate flip. The even prism and cube parity maps each attain both values.",
+        "preparer": "site-publication-f5c2945c505e3b9287e0106a8ec7151f60094a03",
+        "reviewer": "site-review-wHOiTWhZEG4HHtz1ZF9aQvtlqFAHotMEyzSu0U_7oeg",
+        "source_sha256": "5d263324310fb735766b23cd84a53f4215845a2c9279d055a36780e1c5c86b81",
+        "target_digest": "5738e52a55d69bf1a58720540d30bf7620e2b4248465cf86639242818b2b3efd"
+      },
       "source": {
         "authors": [
           "Mark Schachner",
@@ -35,7 +59,7 @@
         "revision": "f5c2945c505e3b9287e0106a8ec7151f60094a03",
         "sha256": "5d263324310fb735766b23cd84a53f4215845a2c9279d055a36780e1c5c86b81"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5738e52a55d69bf1a58720540d30bf7620e2b4248465cf86639242818b2b3efd"
     }
   }
